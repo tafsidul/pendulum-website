@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbit Studio — We Got You | Interactive Pendulum Hero</title>
+  <meta
+    name="description"
+    content="Interactive 3D swinging-logo pendulum hero website with live cord-wipe headline reveal, grab-and-throw physics, dual-tone color wipe, and 8 customizable brand presets."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23241008'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff5c28'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&family=Unbounded:wght@700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main id="hero-stage" class="hero-stage" aria-label="Interactive Pendulum Hero">
+    <!-- RIGHT SIDE OF CORD: Question Layer -->
+    <section id="layer-question" class="wipe-layer wipe-layer--question" aria-live="polite">
+      <div class="stage-vignette"></div>
+      <div class="stage-chrome">
+        <header class="top-bar">
+          <a href="#action" class="brand-lockup js-open-modal" aria-label="Brand home">
+            <span class="brand-badge js-brand-badge" aria-hidden="true"></span>
+            <span class="brand-wordmark">
+              <strong class="js-brand-first">orbit</strong>
+              <span class="js-brand-second">studio</span>
+            </span>
+          </a>
+          <button type="button" class="cta-pill js-cta-btn js-open-modal">Let's talk</button>
+        </header>
+
+        <div class="headline-center">
+          <h1 class="hero-headline js-question-text">NEED A WEBSITE?</h1>
+        </div>
+
+        <footer class="bottom-strip">
+          <p class="hero-tagline js-tagline">DESIGN · DEVELOPMENT · GROWTH</p>
+          <a href="#action" class="hero-domain js-domain js-open-modal">orbitstudio.co</a>
+        </footer>
+      </div>
+    </section>
+
+    <!-- LEFT SIDE OF CORD: Answer Layer -->
+    <section id="layer-answer" class="wipe-layer wipe-layer--answer">
+      <div class="stage-vignette"></div>
+      <div class="stage-chrome">
+        <header class="top-bar">
+          <a href="#action" class="brand-lockup js-open-modal" aria-label="Brand home">
+            <span class="brand-badge js-brand-badge" aria-hidden="true"></span>
+            <span class="brand-wordmark">
+              <strong class="js-brand-first">orbit</strong>
+              <span class="js-brand-second">studio</span>
+            </span>
+          </a>
+          <button type="button" class="cta-pill js-cta-btn js-open-modal">Let's talk</button>
+        </header>
+
+        <div class="headline-center">
+          <a href="#action" class="hero-headline hero-headline--clickable js-answer-text js-open-modal">
+            WE GOT YOU.
+          </a>
+        </div>
+
+        <footer class="bottom-strip">
+          <p class="hero-tagline js-tagline">DESIGN · DEVELOPMENT · GROWTH</p>
+          <a href="#action" class="hero-domain js-domain js-open-modal">orbitstudio.co</a>
+        </footer>
+      </div>
+    </section>
+
+    <!-- 2D Cord & Soft Drop-Shadow Canvas -->
+    <canvas id="cord-canvas" class="stage-canvas stage-canvas--cord" aria-hidden="true"></canvas>
+
+    <!-- 3D WebGL Glossy Beveled Tile Canvas -->
+    <canvas id="tile-canvas" class="stage-canvas stage-canvas--tile" aria-hidden="true"></canvas>
+
+    <!-- Interactive Drag Hit Overlay & Subtle Hint -->
+    <div id="tile-hit-target" class="tile-hit-target" role="slider" aria-label="Grab and throw swinging logo tile" tabindex="0"></div>
+    <div id="drag-hint" class="drag-hint" aria-hidden="true">Grab &amp; throw the tile</div>
+
+    <!-- Top Floating Industry Preset Switcher -->
+    <nav class="preset-dock" aria-label="Industry presets">
+      <div class="preset-dock__inner">
+        <span class="preset-dock__label">Try it for</span>
+        <div id="preset-list" class="preset-dock__list" role="tablist"></div>
+      </div>
+    </nav>
+
+    <!-- Bottom-Right Customise Floating Pill -->
+    <button
+      id="customise-toggle"
+      type="button"
+      class="customise-fab"
+      aria-expanded="false"
+      aria-controls="customise-drawer"
+    >
+      <svg class="customise-fab__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line x1="3" y1="6" x2="17" y2="6" />
+        <circle cx="7" cy="6" r="2" fill="currentColor" />
+        <line x1="3" y1="14" x2="17" y2="14" />
+        <circle cx="13" cy="14" r="2" fill="currentColor" />
+      </svg>
+      <span>Customise</span>
+    </button>
+
+    <!-- Translucent Slide-In Customise Drawer -->
+    <aside id="customise-drawer" class="customise-drawer" aria-hidden="true">
+      <div class="drawer-header">
+        <h2>Customise</h2>
+        <button id="drawer-close" type="button" class="drawer-close" aria-label="Close customiser">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="5" y1="5" x2="15" y2="15" />
+            <line x1="15" y1="5" x2="5" y2="15" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <section class="drawer-section">
+          <h3>BRAND</h3>
+          <label class="field">
+            <span>Name</span>
+            <input id="input-brand-first" type="text" maxlength="24" />
+          </label>
+          <label class="field">
+            <span>Second word</span>
+            <input id="input-brand-second" type="text" maxlength="24" />
+          </label>
+          <div class="field">
+            <span>Logo on the tile</span>
+            <div class="tile-logo-row">
+              <input id="input-tile-letters" type="text" maxlength="4" placeholder="AB" />
+              <label class="mini-btn" for="input-tile-upload">
+                Upload
+                <input id="input-tile-upload" type="file" accept="image/*" hidden />
+              </label>
+              <button id="btn-default-mark" type="button" class="mini-btn">Default mark</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="drawer-section">
+          <h3>WORDS</h3>
+          <label class="field">
+            <span>Answer</span>
+            <input id="input-answer" type="text" maxlength="48" />
+          </label>
+          <label class="field">
+            <span>Questions <em>one per line</em></span>
+            <textarea id="input-questions" rows="4"></textarea>
+          </label>
+          <label class="field">
+            <span>Tagline</span>
+            <input id="input-tagline" type="text" maxlength="90" />
+          </label>
+          <label class="field">
+            <span>Website</span>
+            <input id="input-domain" type="text" maxlength="50" />
+          </label>
+          <label class="field">
+            <span>Button label</span>
+            <input id="input-cta" type="text" maxlength="32" />
+          </label>
+        </section>
+
+        <section class="drawer-section">
+          <h3>LOOK</h3>
+          <div id="swatch-grid" class="swatch-grid" aria-label="Quick color palettes"></div>
+          <div class="color-grid">
+            <label class="color-field">
+              <span>Background</span>
+              <input id="input-bg" type="color" />
+            </label>
+            <label class="color-field">
+              <span>Question</span>
+              <input id="input-q-color" type="color" />
+            </label>
+            <label class="color-field">
+              <span>Answer</span>
+              <input id="input-a-color" type="color" />
+            </label>
+            <label class="color-field">
+              <span>Tile</span>
+              <input id="input-tile-color" type="color" />
+            </label>
+          </div>
+
+          <label class="toggle-row">
+            <span class="toggle-copy">
+              <strong>Colour wipe</strong>
+              <small>The cord flips the background too</small>
+            </span>
+            <input id="input-color-wipe" type="checkbox" class="toggle-input" />
+            <span class="toggle-track" aria-hidden="true"></span>
+          </label>
+
+          <div id="wipe-bg2-wrap" class="wipe-bg2-wrap">
+            <label class="color-field color-field--wide">
+              <span>Second background</span>
+              <input id="input-bg2" type="color" />
+            </label>
+          </div>
+
+          <div class="field">
+            <span>Font</span>
+            <div id="font-grid" class="font-grid"></div>
+          </div>
+        </section>
+
+        <section class="drawer-section">
+          <h3>MOTION</h3>
+          <label class="slider-field">
+            <div class="slider-head">
+              <span>Swing speed</span>
+              <strong id="readout-speed">1.0×</strong>
+            </div>
+            <input id="input-speed" type="range" min="0.4" max="2.0" step="0.05" value="1.0" />
+          </label>
+          <label class="slider-field">
+            <div class="slider-head">
+              <span>Tile size</span>
+              <strong id="readout-size">1.0×</strong>
+            </div>
+            <input id="input-size" type="range" min="0.7" max="1.35" step="0.05" value="1.0" />
+          </label>
+
+          <div class="motion-actions">
+            <button id="btn-push" type="button" class="action-btn">Throw tile</button>
+            <button id="btn-pause" type="button" class="action-btn">Pause</button>
+            <button id="btn-reset" type="button" class="action-btn action-btn--subtle">Reset</button>
+          </div>
+        </section>
+
+        <section class="drawer-section drawer-section--export">
+          <button id="btn-export-html" type="button" class="export-btn">
+            Download customised HTML
+          </button>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Action / Contact Preview Modal -->
+    <div id="action-modal" class="modal-backdrop" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button id="modal-close" type="button" class="modal-close" aria-label="Close dialog">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="5" y1="5" x2="15" y2="15" />
+            <line x1="15" y1="5" x2="5" y2="15" />
+          </svg>
+        </button>
+        <p class="modal-eyebrow js-modal-brand">orbit studio</p>
+        <h3 id="modal-title" class="modal-title js-modal-title">WE GOT YOU.</h3>
+        <p class="modal-desc js-modal-tagline">DESIGN · DEVELOPMENT · GROWTH</p>
+        <form id="modal-form" class="modal-form">
+          <input id="modal-email" type="email" required placeholder="you@company.com" autocomplete="email" />
+          <button type="submit" class="modal-submit js-modal-cta">Let's talk</button>
+        </form>
+        <p id="modal-feedback" class="modal-feedback" aria-live="polite"></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="./pendulum-3d.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
